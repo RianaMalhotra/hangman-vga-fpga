@@ -1,0 +1,12 @@
+set_global_assignment -name FAMILY "Cyclone V"
+set_global_assignment -name DEVICE 5CSEMA5F31C6
+set_global_assignment -name TOP_LEVEL_ENTITY hangman_top
+set_global_assignment -name SDC_FILE hangman.sdc
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/hangman_top.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/vga_timing.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/button_pulse.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/hangman_game.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/word_rom.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/font5x7.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/hangman_renderer.sv
+# Board pin assignments must be imported from the verified DE1-SoC project.
