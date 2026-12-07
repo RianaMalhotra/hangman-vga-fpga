@@ -9,7 +9,7 @@ module hangman_renderer (
     output logic [7:0]  red, green, blue
 );
     localparam logic [8*7-1:0] TITLE = "HANGMAN";
-    localparam logic [8*8-1:0] CATEGORY = "AVIATION";
+    localparam logic [8*8-1:0] CATEGORY = "GENERAL ";
     localparam logic [8*44-1:0] HINT = "KEY0 NEXT  KEY1 PREV  KEY2 GUESS  KEY3 RESET";
     logic [8*14-1:0] status_line;
     always_comb begin
