@@ -2,7 +2,7 @@
 
 A small Hangman game written in **SystemVerilog** for the **Terasic DE1-SoC** board. The game runs in FPGA logic without an embedded CPU or framebuffer. Video output is 640×480 VGA.
 
-This is an initial RTL implementation. It has **not yet been verified on physical hardware**.
+The game has been tested on physical DE1-SoC hardware (developer-reported).
 
 ## Features
 
@@ -14,6 +14,24 @@ This is an initial RTL implementation. It has **not yet been verified on physica
 - Four onboard push-button controls with debouncing
 - Small 5×7 pixel font and fully combinational VGA renderer
 - Simple game-logic testbench
+
+## Architecture
+
+```mermaid
+flowchart TD
+    CLK[50 MHz clock] --> DIV[25 MHz pixel clock]
+    DIV --> VGA[VGA timing]
+    DIV --> RNG[LFSR]
+    KEY[Push buttons] --> BTN[Debounce]
+    BTN --> FSM[Hangman game FSM]
+    RNG --> FSM
+    ROM[Word ROM] --> FSM
+    FSM --> PIX[Pixel renderer]
+    ROM --> PIX
+    FONT[Font ROM] --> PIX
+    VGA --> PIX
+    PIX --> OUT[VGA display]
+```
 
 ## Controls
 
@@ -39,15 +57,16 @@ rtl/
   hangman_renderer.sv  VGA pixel graphics
 sim/
   tb_hangman_game.sv   logic-level testbench
+  tb_vga_timing.sv     VGA frame timing testbench
 ```
 
 ## Verification
 
-The game-logic testbench covers win/loss detection, duplicate guesses, and restart behavior. Simulation and physical hardware validation are pending.
+The game-logic testbench covers win/loss detection, duplicate guesses, and restart behavior. The VGA timing testbench checks pixel counters, sync pulse lengths and active video area. GitHub Actions runs both testbenches, full RTL elaboration and Verilator lint.
 
 ## Notes
 
 - The initial registers rely on FPGA power-up initialization supported by Cyclone V. Other FPGA families may need explicit reset logic.
 - The LFSR is for simple word variety, not cryptographic randomness.
-- Rendering uses arithmetic on pixel coordinates and a font lookup. Timing and resource usage should be checked in Quartus before deployment.
+- Rendering uses arithmetic on pixel coordinates and a font lookup. Synthesis resource and timing reports are not included.
 - The graphical interface is designed for a 640×480 display; no HDMI or Nios processor is required.
