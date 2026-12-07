@@ -1,0 +1,20 @@
+name: RTL verification
+on: [push, pull_request]
+jobs:
+  simulation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y iverilog verilator
+      - name: Game simulation
+        run: |
+          iverilog -g2012 -s tb_hangman_game -o /tmp/game rtl/word_rom.sv rtl/hangman_game.sv sim/tb_hangman_game.sv
+          vvp /tmp/game
+      - name: VGA timing simulation
+        run: |
+          iverilog -g2012 -s tb_vga_timing -o /tmp/vga rtl/vga_timing.sv sim/tb_vga_timing.sv
+          vvp /tmp/vga
+      - name: Full RTL elaboration
+        run: iverilog -g2012 -s hangman_top -o /tmp/top rtl/*.sv
+      - name: RTL lint
+        run: verilator --lint-only -Wno-fatal --top-module hangman_top rtl/*.sv
