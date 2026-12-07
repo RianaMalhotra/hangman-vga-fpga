@@ -42,15 +42,14 @@ module tb_hangman_game;
     endtask
 
     initial begin
-        // Word 0 is RUNWAY. Correct guesses, including repeated letters.
+        // Word 0 is PUZZLE. Correct guesses, including repeated letters.
         tick_restart();
         if (word_id !== 0 || misses !== 0) $fatal(1, "Reset failed");
-        guess_letter(17); // R
+        guess_letter(15); // P
         guess_letter(20); // U
-        guess_letter(13); // N
-        guess_letter(22); // W
-        guess_letter(0);  // A
-        guess_letter(24); // Y
+        guess_letter(25); // Z (both occurrences)
+        guess_letter(11); // L
+        guess_letter(4);  // E
         if (game_state !== 1) $fatal(1, "Expected WIN, got %0d", game_state);
         if (misses !== 0) $fatal(1, "Unexpected miss on perfect game");
 
@@ -60,7 +59,7 @@ module tb_hangman_game;
         if (misses !== 1) $fatal(1, "Duplicate guess counted");
         guess_letter(2);  // C
         guess_letter(3);  // D
-        guess_letter(4);  // E
+        guess_letter(7);  // H
         guess_letter(5);  // F
         guess_letter(6);  // G
         if (misses !== 6 || game_state !== 2)
