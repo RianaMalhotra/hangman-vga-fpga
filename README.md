@@ -2,7 +2,6 @@
 
 A small Hangman game written in **SystemVerilog** for the **Terasic DE1-SoC** board. The game runs in FPGA logic without an embedded CPU or framebuffer. Video output is 640×480 VGA.
 
-The game has been tested on physical DE1-SoC hardware (developer-reported).
 
 ## Features
 
