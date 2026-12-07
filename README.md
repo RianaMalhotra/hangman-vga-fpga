@@ -6,7 +6,7 @@ This is an initial RTL implementation. It has **not yet been verified on physica
 
 ## Features
 
-- Eight aviation-themed six-letter words stored in ROM
+- Eight general six-letter words stored in ROM
 - 26-letter onscreen alphabet with highlighted selection
 - Six incorrect guesses before losing
 - Hangman drawing, revealed letters, and win/loss screens
@@ -24,7 +24,7 @@ This is an initial RTL implementation. It has **not yet been verified on physica
 | KEY2 | Guess selected letter |
 | KEY3 | Restart with a new word |
 
-The game powers up with RUNWAY as the initial word. Press **KEY3** to select a pseudorandom word. The six small blocks show remaining guesses (green) and wrong guesses (red). On a loss, the answer is revealed.
+The game powers up with PUZZLE as the initial word. Press **KEY3** to select a pseudorandom word. The six small blocks show remaining guesses (green) and wrong guesses (red). On a loss, the answer is revealed.
 
 ## Project files
 
